@@ -1,0 +1,32 @@
+title: SideNote
+description: 独学のプログラミングと、ランニングの記録。
+lang: ja
+
+# GitHub Pages（プロジェクトサイト）のURL
+url: https://yamac33.github.io
+baseurl: /sidenote-blog
+
+# 検索エンジンに載せる側（正）のWordPress
+wordpress_url: https://sidenote3.wordpress.com/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+timezone: Asia/Tokyo
+permalink: /:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - .gitignore
+  - vendor
+  - Gemfile.lock

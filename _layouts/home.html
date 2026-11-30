@@ -1,0 +1,51 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow mono">// notes on code &amp; running</p>
+    <h1 class="hero-title">プログラミングとランニングの<br class="sp-hide">自己学習ノート</h1>
+    <p class="hero-sub">{{ site.description }}</p>
+    <div class="chips" role="group" aria-label="カテゴリで絞り込み">
+      <button type="button" class="chip is-active mono" data-filter="all">All</button>
+      <button type="button" class="chip mono" data-filter="programming">Programming</button>
+      <button type="button" class="chip mono" data-filter="running">Running</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap posts">
+  <p class="section-label mono">$ ls latest</p>
+  <div class="cards">
+    {% for post in site.posts %}
+    <a class="card" href="{{ post.url | relative_url }}" data-category="{{ post.category | default: 'programming' }}">
+      <span class="card-date mono">{{ post.date | date: "%Y.%m.%d" }}</span>
+      <h2 class="card-title">{{ post.title }}</h2>
+      <p class="card-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 90 }}</p>
+      <span class="card-tag mono">{{ post.category | default: 'programming' }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="empty mono" hidden>該当する記事はまだありません。</p>
+</section>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll('.chip');
+    var cards = document.querySelectorAll('.card');
+    var empty = document.querySelector('.empty');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.getAttribute('data-filter');
+        var shown = 0;
+        chips.forEach(function (c) { c.classList.toggle('is-active', c === chip); });
+        cards.forEach(function (card) {
+          var ok = f === 'all' || card.getAttribute('data-category') === f;
+          card.hidden = !ok;
+          if (ok) { shown++; }
+        });
+        empty.hidden = shown !== 0;
+      });
+    });
+  })();
+</script>
